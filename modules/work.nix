@@ -1,4 +1,18 @@
-{ username, pkgs, ... }:
+{
+  config,
+  hostname,
+  pkgs,
+  username,
+  ...
+}:
+let
+  key = "wireguard/work/private_key";
+  endpoint = "wireguard/work/endpoint";
+  iface = "work";
+  addresses = {
+    tuxedo = "10.0.60.12";
+  };
+in
 {
   environment.systemPackages = with pkgs; [
     clever-tools
@@ -70,5 +84,35 @@
     flags = {
       flagfile = "/etc/osquery/osquery.flags";
     };
+  };
+
+  environment.variables.SOPS_AGE_KEY_CMD = "sudo cat ${config.sops.age.keyFile}";
+  sops = {
+    defaultSopsFile = ../hosts/${hostname}/secrets.yaml;
+    age.keyFile = "/var/lib/sops-nix/key.txt";
+    secrets = {
+      ${key} = { };
+      ${endpoint} = { };
+    };
+
+    templates."${iface}.conf" = {
+      content = ''
+        [Interface]
+        PrivateKey = ${config.sops.placeholder.${key}}
+        Address = ${addresses.${hostname}}
+        DNS = 1.1.1.1
+
+        [Peer]
+        PublicKey = 2Tur8/Ff09w7Sdx7lwT1rzkbWwgvC8MYeK5unq4ywxU=
+        AllowedIPs = 0.0.0.0/0
+        Endpoint = ${config.sops.placeholder.${endpoint}}
+        PersistentKeepalive = 300
+      '';
+    };
+  };
+
+  networking.wg-quick.interfaces.${iface} = {
+    autostart = false;
+    configFile = config.sops.templates."${iface}.conf".path;
   };
 }
