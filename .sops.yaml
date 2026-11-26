@@ -1,0 +1,6 @@
+keys:
+  - &tuxedo age1vs8n0lazp0775xnftcphqfxj78c9xfsvd9c6h7uwtmt4qpsuny8sp9p8hy
+creation_rules:
+  - path_regex: hosts/tuxedo/secrets\.yaml$
+    key_groups:
+      - age: [*tuxedo]

@@ -42,6 +42,7 @@
       rustic
       sd
       signal-desktop
+      sops
       starship
       stow
       tokei

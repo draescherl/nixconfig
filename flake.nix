@@ -18,6 +18,10 @@
       url = "github:AshleyYakeley/NixVirt";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -27,6 +31,7 @@
       noctalia,
       mangowm,
       nixvirt,
+      sops-nix,
       ...
     }:
     let
@@ -89,9 +94,11 @@
             ./modules/desktops/sway.nix
             ./modules/keyd.nix
             ./modules/power.nix
-            ./modules/work.nix
             ./modules/sandbox/host.nix
+            ./modules/wireguard.nix
+            ./modules/work.nix
             nixvirt.nixosModules.default
+            sops-nix.nixosModules.sops
           ];
         };
       };
