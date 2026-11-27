@@ -49,13 +49,6 @@ in
   services.clamav.updater.enable = true;
   systemd.services.clamav-freshclam.wants = [ "network-online.target" ];
   systemd.services.clamav-daemon = {
-    path = [
-      pkgs.bash
-      pkgs.nix
-      pkgs.coreutils-full
-      pkgs.hostname
-      pkgs.curl
-    ];
     serviceConfig = pkgs.lib.mkForce {
       ExecStart = "${pkgs.clamav}/bin/clamd";
       ExecReload = "${pkgs.coreutils}/bin/kill -USR2 $MAINPID";
@@ -68,10 +61,6 @@ in
   };
   systemd.services.clamav-clamonacc = {
     enable = true;
-    path = [
-      pkgs.nix
-      pkgs.bash
-    ];
     unitConfig = {
       Description = "ClamAV daemon for on-access scanning";
       Wants = "network-online.target";
