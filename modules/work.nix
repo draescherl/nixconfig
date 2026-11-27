@@ -1,6 +1,5 @@
 {
   config,
-  hostname,
   pkgs,
   username,
   ...
@@ -9,11 +8,10 @@ let
   key = "wireguard/work/private_key";
   endpoint = "wireguard/work/endpoint";
   iface = "work";
-  addresses = {
-    tuxedo = "10.0.60.12";
-  };
 in
 {
+  imports = [ ./sops.nix ];
+
   environment.systemPackages = with pkgs; [
     clever-tools
     glab
@@ -86,30 +84,21 @@ in
     };
   };
 
-  environment.variables.SOPS_AGE_KEY_CMD = "sudo cat ${config.sops.age.keyFile}";
-  sops = {
-    defaultSopsFile = ../hosts/${hostname}/secrets.yaml;
-    age.keyFile = "/var/lib/sops-nix/key.txt";
-    secrets = {
-      ${key} = { };
-      ${endpoint} = { };
-    };
+  sops.secrets.${key} = { };
+  sops.secrets.${endpoint} = { };
 
-    templates."${iface}.conf" = {
-      content = ''
-        [Interface]
-        PrivateKey = ${config.sops.placeholder.${key}}
-        Address = ${addresses.${hostname}}
-        DNS = 1.1.1.1
+  sops.templates."${iface}.conf".content = ''
+    [Interface]
+    PrivateKey = ${config.sops.placeholder.${key}}
+    Address = 10.0.60.12
+    DNS = 1.1.1.1
 
-        [Peer]
-        PublicKey = 2Tur8/Ff09w7Sdx7lwT1rzkbWwgvC8MYeK5unq4ywxU=
-        AllowedIPs = 0.0.0.0/0
-        Endpoint = ${config.sops.placeholder.${endpoint}}
-        PersistentKeepalive = 300
-      '';
-    };
-  };
+    [Peer]
+    PublicKey = 2Tur8/Ff09w7Sdx7lwT1rzkbWwgvC8MYeK5unq4ywxU=
+    AllowedIPs = 0.0.0.0/0
+    Endpoint = ${config.sops.placeholder.${endpoint}}
+    PersistentKeepalive = 300
+  '';
 
   networking.wg-quick.interfaces.${iface} = {
     autostart = false;

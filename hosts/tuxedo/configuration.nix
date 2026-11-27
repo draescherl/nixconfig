@@ -2,6 +2,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./wireguard.nix
   ];
 
   # Fix for read-only filesystem on resume after lock/suspend.

@@ -45,7 +45,7 @@
         }:
         nixpkgs.lib.nixosSystem {
           specialArgs = {
-            inherit system hostname username;
+            inherit system hostname username sops-nix;
             zen = zen-browser.packages.${system}.default;
             noctalia = noctalia.packages.${system}.default;
           };
@@ -95,10 +95,8 @@
             ./modules/keyd.nix
             ./modules/power.nix
             ./modules/sandbox/host.nix
-            ./modules/wireguard.nix
             ./modules/work.nix
             nixvirt.nixosModules.default
-            sops-nix.nixosModules.sops
           ];
         };
       };
