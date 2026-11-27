@@ -7,9 +7,6 @@
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-    };
     mangowm = {
       url = "github:mangowm/mango";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -30,16 +27,13 @@
       # Helper function to create a system configuration
       mkSystem =
         {
-          system,
           hostname,
           username,
           extraModules ? [ ],
         }:
         nixpkgs.lib.nixosSystem {
           specialArgs = {
-            inherit system hostname username inputs;
-            zen = inputs.zen-browser.packages.${system}.default;
-            noctalia = inputs.noctalia.packages.${system}.default;
+            inherit hostname username inputs;
           };
           modules = [
             # Host-specific configuration
@@ -48,6 +42,7 @@
             # Common modules shared across all systems
             ./modules/fonts.nix
             ./modules/login.nix
+            ./modules/overlays.nix
             ./modules/programs.nix
             ./modules/security.nix
             ./modules/system.nix
@@ -62,7 +57,6 @@
       nixosConfigurations = {
         # Desktop configuration
         desktop = mkSystem {
-          system = "x86_64-linux";
           hostname = "desktop";
           username = "lucas";
           extraModules = [
@@ -76,7 +70,6 @@
 
         # Work laptop configuration
         tuxedo = mkSystem {
-          system = "x86_64-linux";
           hostname = "tuxedo";
           username = "lucas";
           extraModules = [

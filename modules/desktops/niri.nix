@@ -1,6 +1,5 @@
 {
   pkgs,
-  noctalia,
   ...
 }:
 {
@@ -9,17 +8,17 @@
   # https://nixos.wiki/wiki/Nautilus
   services.gvfs.enable = true;
 
-  environment.systemPackages = [
+  environment.systemPackages = with pkgs; [
     noctalia
-    pkgs.adwaita-icon-theme
-    pkgs.gnome-text-editor
-    pkgs.loupe
-    pkgs.nautilus
-    pkgs.papers
-    pkgs.pulseaudio
-    pkgs.vlc
-    pkgs.wev
-    pkgs.wl-clip-persist
-    pkgs.wl-clipboard
+    adwaita-icon-theme
+    gnome-text-editor
+    loupe
+    nautilus
+    papers
+    pulseaudio
+    vlc
+    wev
+    wl-clip-persist
+    wl-clipboard
   ];
 }

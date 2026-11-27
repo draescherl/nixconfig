@@ -1,6 +1,5 @@
 {
   pkgs,
-  noctalia,
   ...
 }:
 {
@@ -27,7 +26,7 @@
     package = pkgs.swayfx;
     wrapperFeatures.gtk = true;
     extraPackages = [
-      noctalia
+      pkgs.noctalia
       pkgs.adwaita-icon-theme
       pkgs.gnome-text-editor
       pkgs.loupe
