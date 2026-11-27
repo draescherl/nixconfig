@@ -25,15 +25,7 @@
   };
 
   outputs =
-    {
-      nixpkgs,
-      zen-browser,
-      noctalia,
-      mangowm,
-      nixvirt,
-      sops-nix,
-      ...
-    }:
+    { nixpkgs, ... }@inputs:
     let
       # Helper function to create a system configuration
       mkSystem =
@@ -45,9 +37,9 @@
         }:
         nixpkgs.lib.nixosSystem {
           specialArgs = {
-            inherit system hostname username sops-nix;
-            zen = zen-browser.packages.${system}.default;
-            noctalia = noctalia.packages.${system}.default;
+            inherit system hostname username inputs;
+            zen = inputs.zen-browser.packages.${system}.default;
+            noctalia = inputs.noctalia.packages.${system}.default;
           };
           modules = [
             # Host-specific configuration
@@ -62,7 +54,6 @@
             ./modules/theme.nix
             ./modules/users.nix
             ./modules/virtualisation.nix
-            mangowm.nixosModules.mango
           ]
           ++ extraModules; # Host-specific modules
         };
@@ -96,7 +87,6 @@
             ./modules/power.nix
             ./modules/sandbox/host.nix
             ./modules/work.nix
-            nixvirt.nixosModules.default
           ];
         };
       };

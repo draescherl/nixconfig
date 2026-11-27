@@ -2,6 +2,7 @@
   pkgs,
   lib,
   username,
+  inputs,
   ...
 }:
 let
@@ -75,6 +76,8 @@ let
   };
 in
 {
+  imports = [ inputs.nixvirt.nixosModules.default ];
+
   virtualisation.libvirt.enable = true; # NixVirt declarative domains/networks
   virtualisation.libvirtd = {
     enable = true;
