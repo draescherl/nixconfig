@@ -1,6 +1,5 @@
 {
   username,
-  lib,
   pkgs,
   ...
 }:
@@ -12,12 +11,10 @@
     };
   };
 
-  systemd.services."systemd-nspawn@exherbo" = {
-    serviceConfig = {
-      # override systemd-nspawn service for exherbo container to use host networking & DNS
-      ExecStart = lib.mkForce "systemd-nspawn --bind-ro=/etc/resolv.conf --quiet --keep-unit --boot --link-journal=try-guest -U --settings=override --machine=%i";
-    };
-    #wantedBy = [ "multi-user.target" ]; # Start on boot
+  # host networking & DNS for the exherbo container
+  systemd.nspawn.exherbo = {
+    filesConfig.BindReadOnly = [ "/etc/resolv.conf" ];
+    networkConfig.VirtualEthernet = false;
   };
 
   users.users.${username}.packages = with pkgs; [
