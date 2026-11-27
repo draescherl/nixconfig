@@ -11,6 +11,7 @@ let
 
   notifyUrl = "clamav/notify_url";
   notifyPath = "/usr/sbin/clamav-notify-cc.sh";
+  quarantineDir = "/var/lib/clamav/quarantine";
   # clamd runs VirusEvent with an empty environment, so the script sets its own PATH.
   notifyScript = pkgs.writeShellScript "clamav-notify-cc.sh" ''
     export PATH=${
@@ -62,7 +63,10 @@ in
     VirusEvent = notifyPath;
   };
   sops.secrets.${notifyUrl}.owner = "clamav";
-  systemd.tmpfiles.rules = [ "L+ ${notifyPath} - - - - ${notifyScript}" ];
+  systemd.tmpfiles.rules = [
+    "L+ ${notifyPath} - - - - ${notifyScript}"
+    "d ${quarantineDir} 0755 root root -"
+  ];
   services.clamav.updater.enable = true;
   systemd.services.clamav-freshclam.wants = [ "network-online.target" ];
   systemd.services.clamav-daemon = {
@@ -98,7 +102,7 @@ in
     serviceConfig = {
       Type = "simple";
       ExecStartPre = "${pkgs.bash}/bin/bash -c \"while [ ! -S /run/clamav/clamd.ctl ]; do sleep 1; done\"";
-      ExecStart = "${pkgs.clamav}/bin/clamonacc --foreground --stream --move=/var/lib/clamav/quarantine";
+      ExecStart = "${pkgs.clamav}/bin/clamonacc --foreground --stream --move=${quarantineDir}";
       Restart = "on-failure";
     };
     wantedBy = [ "multi-user.target" ];
