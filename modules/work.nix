@@ -8,6 +8,31 @@ let
   key = "wireguard/work/private_key";
   endpoint = "wireguard/work/endpoint";
   iface = "work";
+
+  notifyUrl = "clamav/notify_url";
+  notifyPath = "/usr/sbin/clamav-notify-cc.sh";
+  # clamd runs VirusEvent with an empty environment, so the script sets its own PATH.
+  notifyScript = pkgs.writeShellScript "clamav-notify-cc.sh" ''
+    export PATH=${
+      pkgs.lib.makeBinPath [
+        pkgs.coreutils
+        pkgs.hostname
+        pkgs.curl
+      ]
+    }
+
+    notify_url="$(cat ${config.sops.secrets.${notifyUrl}.path})"
+
+    if [[ -z "$CLAM_VIRUSEVENT_FILENAME" || -z "$CLAM_VIRUSEVENT_VIRUSNAME" ]]; then
+      echo "Unexpected input"
+      exit 1
+    fi
+
+    user="$(whoami)"
+    fqdn="$(hostname -f)"
+    echo "Virus detection notification sent at: $(date)"
+    curl "$notify_url" --json "{\"virus\":\"$CLAM_VIRUSEVENT_VIRUSNAME\",\"file\":\"$CLAM_VIRUSEVENT_FILENAME\",\"user\":\"$user\",\"host\":\"$fqdn\"}"
+  '';
 in
 {
   imports = [ ./sops.nix ];
@@ -34,8 +59,10 @@ in
   services.clamav.daemon.settings = {
     OnAccessExcludeUname = "clamav";
     OnAccessIncludePath = "/home/${username}/Downloads";
-    VirusEvent = "/usr/sbin/clamav-notify-cc.sh";
+    VirusEvent = notifyPath;
   };
+  sops.secrets.${notifyUrl}.owner = "clamav";
+  systemd.tmpfiles.rules = [ "L+ ${notifyPath} - - - - ${notifyScript}" ];
   services.clamav.updater.enable = true;
   systemd.services.clamav-freshclam.wants = [ "network-online.target" ];
   systemd.services.clamav-daemon = {
