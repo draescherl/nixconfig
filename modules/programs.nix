@@ -4,6 +4,10 @@
 }:
 {
   programs.nh.enable = true;
+  programs.nh.clean = {
+    enable = true;
+    extraArgs = "--keep 5 --keep-since 7d";
+  };
   programs.fish.enable = true;
 
   environment.systemPackages = with pkgs; [
