@@ -79,7 +79,7 @@
             ./modules/keyd.nix
             ./modules/power.nix
             ./modules/sandbox/host.nix
-            ./modules/work.nix
+            ./modules/work
           ];
         };
       };
