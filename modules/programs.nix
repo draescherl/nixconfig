@@ -53,7 +53,6 @@
     wget
     wireguard-tools
     zed-editor-fhs
-    zen-browser
     zoxide
 
     # LSPs

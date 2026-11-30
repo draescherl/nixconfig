@@ -3,9 +3,14 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
     };
     nixvirt = {
       url = "github:AshleyYakeley/NixVirt";
@@ -38,13 +43,13 @@
             # Common modules shared across all systems
             ./modules/fonts.nix
             ./modules/login.nix
-            ./modules/overlays.nix
             ./modules/programs.nix
             ./modules/security.nix
             ./modules/system.nix
             ./modules/theme.nix
             ./modules/users.nix
             ./modules/virtualisation.nix
+            ./modules/zen
           ]
           ++ extraModules; # Host-specific modules
         };
