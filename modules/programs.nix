@@ -10,11 +10,14 @@
   };
   programs.fish.enable = true;
 
+  hardware.i2c.enable = true;
+
   environment.systemPackages = with pkgs; [
     alacritty
     bat
     bruno
     claude-code
+    ddcutil
     delta
     dig
     direnv
