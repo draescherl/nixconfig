@@ -4,12 +4,8 @@
   ...
 }:
 {
-  virtualisation.docker = {
-    rootless = {
-      enable = true;
-      setSocketVariable = true;
-    };
-  };
+  virtualisation.docker.enable = true;
+  networking.firewall.trustedInterfaces = [ "docker0" ];
 
   # host networking & DNS for the exherbo container
   systemd.nspawn.exherbo = {
@@ -17,7 +13,10 @@
     settings.Network.VirtualEthernet = false;
   };
 
-  users.users.${username}.packages = with pkgs; [
-    docker-compose
-  ];
+  users.users.${username} = {
+    extraGroups = [ "docker" ];
+    packages = with pkgs; [
+      docker-compose
+    ];
+  };
 }
