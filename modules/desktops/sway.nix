@@ -14,10 +14,16 @@
   # interface to it explicitly. This is what feeds color-scheme to apps.
   xdg.portal = {
     enable = true;
-    extraPortals = [
-      pkgs.xdg-desktop-portal-wlr
-      pkgs.xdg-desktop-portal-gtk
-    ];
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    # With several monitors the wlr portal needs a picker to choose which
+    # one to share. Its default pickers are not installed.
+    wlr = {
+      enable = true;
+      settings.screencast = {
+        chooser_type = "simple";
+        chooser_cmd = "${pkgs.slurp}/bin/slurp -f %o -or";
+      };
+    };
     config.common."org.freedesktop.impl.portal.Settings" = [ "gtk" ];
   };
 
