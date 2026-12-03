@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   key = "wireguard/home/private_key";
   endpoint = "wireguard/home/endpoint";
@@ -43,9 +48,16 @@ in
 
   networking.wg-quick.interfaces.${iface}.configFile = config.sops.templates."${iface}.conf".path;
 
-  # The network is often not up yet when the tunnel starts at boot.
-  systemd.services."wg-quick-${iface}".serviceConfig = {
-    Restart = "on-failure";
-    RestartSec = 30;
+  systemd.services."wg-quick-${iface}" = {
+    # Started once the clock is synchronized: with a wrong clock the tunnel
+    # cannot connect, and it then blocks the traffic needed to synchronize.
+    # Not tied to multi-user.target, so an offline boot still completes.
+    after = [ "clock-synced.service" ];
+    wantedBy = lib.mkForce [ "clock-synced.service" ];
+    # The network is often not up yet when the tunnel starts at boot.
+    serviceConfig = {
+      Restart = "on-failure";
+      RestartSec = 30;
+    };
   };
 }
