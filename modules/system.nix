@@ -13,23 +13,14 @@
 
     auto-optimise-store = true;
 
-    trusted-users = [
-      "root"
-      username
-    ];
+    trusted-users = [ username ];
   };
 
   nixpkgs.config.allowUnfree = true;
 
   # audio
-  services.pulseaudio.enable = false;
   security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
+  services.pipewire.alsa.support32Bit = true;
 
   # boot
   boot.loader = {
@@ -65,7 +56,6 @@
     };
   };
 
-  i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "fr_FR.UTF-8";
     LC_IDENTIFICATION = "fr_FR.UTF-8";
@@ -81,6 +71,8 @@
 
   # networking
   networking.hostName = hostname;
+  # Not strictly necessary as long as noctalia is enabled, but kept as a
+  # safety net against accidental removal.
   networking.networkmanager.enable = true;
 
   # printing
@@ -90,6 +82,5 @@
   services.avahi = {
     enable = true;
     nssmdns4 = true;
-    openFirewall = true;
   };
 }
