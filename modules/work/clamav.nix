@@ -16,6 +16,7 @@ let
         pkgs.coreutils
         pkgs.hostname
         pkgs.curl
+        pkgs.jq
       ]
     }
 
@@ -29,7 +30,16 @@ let
     user="$(whoami)"
     fqdn="$(hostname -f)"
     echo "Virus detection notification sent at: $(date)"
-    curl "$notify_url" --json "{\"virus\":\"$CLAM_VIRUSEVENT_VIRUSNAME\",\"file\":\"$CLAM_VIRUSEVENT_FILENAME\",\"user\":\"$user\",\"host\":\"$fqdn\"}"
+    # jq escapes the values: the file name is chosen by whoever sent the file.
+    payload="$(
+      jq --null-input --compact-output \
+        --arg virus "$CLAM_VIRUSEVENT_VIRUSNAME" \
+        --arg file "$CLAM_VIRUSEVENT_FILENAME" \
+        --arg user "$user" \
+        --arg host "$fqdn" \
+        '{virus: $virus, file: $file, user: $user, host: $host}'
+    )"
+    curl "$notify_url" --json "$payload"
   '';
 in
 {
