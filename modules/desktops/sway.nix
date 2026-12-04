@@ -4,7 +4,6 @@
 }:
 {
   hardware.graphics.enable = true;
-  environment.variables.XDG_RUNTIME_DIR = "/run/user/$UID";
 
   # https://nixos.wiki/wiki/Nautilus
   services.gvfs.enable = true;
