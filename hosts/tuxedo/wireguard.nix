@@ -25,13 +25,14 @@ in
       [Interface]
       PrivateKey = ${config.sops.placeholder.${key}}
       Address = 192.168.5.6/32,fd31:9f21:6d9e:ac36:0:0:0:3/128
-      # Same mark as the work tunnel, so this tunnel's packets do not go through it.
+      # Same mark as the work tunnel, so this tunnel's packets stay out of it.
       FwMark = 51820
       # Routes are added by hand: wg-quick cannot set a metric.
       Table = off
       PostUp = ${ip} route add 192.168.5.0/24 dev %i
       PostUp = ${ip} -6 route add fd31:9f21:6d9e:ac36::/64 dev %i
-      # Higher metric than a directly connected network, so the LAN is reached directly at home.
+      # Higher metric than a directly connected network, so the LAN is reached
+      # directly at home.
       PostUp = ${ip} route add 192.168.1.0/24 dev %i metric 1000
       PostUp = ${resolvectl} dns %i 192.168.5.1 fd31:9f21:6d9e:ac36::1
       PostUp = ${resolvectl} domain %i ~.
@@ -48,8 +49,8 @@ in
 
   systemd.services."wg-quick-${iface}" = {
     # Started once the clock is synchronized: with a wrong clock the tunnel
-    # cannot connect, and it then blocks the traffic needed to synchronize.
-    # Not tied to multi-user.target, so an offline boot still completes.
+    # cannot connect, and it then blocks the traffic needed to synchronize. Not
+    # tied to multi-user.target, so an offline boot still completes.
     after = [ "clock-synced.service" ];
     wantedBy = lib.mkForce [ "clock-synced.service" ];
     # The network is often not up yet when the tunnel starts at boot.

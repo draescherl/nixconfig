@@ -1,19 +1,19 @@
 { hostname, ... }:
 {
-  # audio
+  # Audio.
   security.rtkit.enable = true;
   services.pipewire.alsa.support32Bit = true;
 
-  # boot
+  # Boot.
   boot.loader = {
     systemd-boot.enable = true;
     efi.canTouchEfiVariables = true;
   };
 
-  # for building ARM packages for my raspberrypi
+  # For building ARM packages for my Raspberry Pi.
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
-  # locale
+  # Locale.
   services.xserver.xkb = {
     layout = "fr";
     variant = "azerty";
@@ -32,16 +32,16 @@
   };
   console.keyMap = "fr";
 
-  # networking
+  # Networking.
   networking.hostName = hostname;
-  # Not strictly necessary as long as noctalia is enabled, but kept as a
-  # safety net against accidental removal.
+  # Not strictly necessary as long as noctalia is enabled, but kept as a safety
+  # net against accidental removal.
   networking.networkmanager.enable = true;
 
-  # printing
+  # Printing.
   services.printing.enable = true;
 
-  # network printer discovery (mDNS/DNS-SD) for driverless (IPP Everywhere) printing
+  # Printer discovery (mDNS/DNS-SD) for driverless (IPP Everywhere) printing.
   services.avahi = {
     enable = true;
     nssmdns4 = true;

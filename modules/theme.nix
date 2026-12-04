@@ -15,8 +15,8 @@
     gtk-theme-name=Adwaita-dark
   '';
 
-  # For GTK4/libadwaita apps that request org.freedesktop.appearance
-  # through xdg-desktop-portal-gtk.
+  # For GTK4/libadwaita apps that request org.freedesktop.appearance through
+  # xdg-desktop-portal-gtk.
   programs.dconf = {
     enable = true;
     profiles.user.databases = [

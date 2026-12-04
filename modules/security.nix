@@ -13,10 +13,10 @@
     verbose = true;
   };
 
-  # Secret storage only. The gcr ssh-agent it pulls in by default would run a
+  # Secret storage only. The gcr SSH agent it pulls in by default would run a
   # second SSH agent and export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/gcr/ssh into the
   # systemd user manager, hijacking user services (e.g. yubikey-touch-detector)
-  # away from gpg-agent's ssh socket that the shell and YubiKey actually use.
+  # away from gpg-agent's SSH socket that the shell and YubiKey actually use.
   services.gnome.gnome-keyring.enable = true;
   services.gnome.gcr-ssh-agent.enable = false;
 }

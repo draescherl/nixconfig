@@ -26,9 +26,10 @@ in
       [Interface]
       PrivateKey = ${config.sops.placeholder.${key}}
       Address = 10.0.60.12
-      # Pinned: the home tunnel carries the same mark to stay out of this tunnel.
+      # Pinned: the home tunnel carries the same mark to stay out of this one.
       FwMark = 51820
-      # The tunnel is IPv4 only: refuse IPv6 beyond local networks so it cannot bypass the tunnel.
+      # The tunnel is IPv4 only: refuse IPv6 beyond local networks so it cannot
+      # bypass the tunnel.
       PostUp = ${ip} -6 route replace unreachable default table 51820
       PostUp = ${ip} -6 rule add not fwmark 51820 table 51820
       PostUp = ${ip} -6 rule add table main suppress_prefixlength 0
@@ -48,8 +49,8 @@ in
 
   systemd.services."wg-quick-${iface}" = {
     # Started once the clock is synchronized: with a wrong clock the tunnel
-    # cannot connect, and it then blocks the traffic needed to synchronize.
-    # Not tied to multi-user.target, so an offline boot still completes.
+    # cannot connect, and it then blocks the traffic needed to synchronize. Not
+    # tied to multi-user.target, so an offline boot still completes.
     after = [ "clock-synced.service" ];
     wantedBy = lib.mkForce [ "clock-synced.service" ];
     # The network is often not up yet when the tunnel starts at boot.

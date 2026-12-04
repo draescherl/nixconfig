@@ -8,7 +8,7 @@ let
   notifyUrl = "clamav/notify_url";
   quarantineDir = "/var/lib/clamav/quarantine";
 
-  # clamd runs VirusEvent with an empty environment, so the script sets its own PATH.
+  # The script sets its own PATH: clamd gives VirusEvent an empty environment.
   notifyScript = pkgs.writeShellScript "clamav-notify-cc.sh" ''
     export PATH=${
       pkgs.lib.makeBinPath [
@@ -29,7 +29,7 @@ let
     user="$(whoami)"
     fqdn="$(hostname -f)"
     echo "Virus detection notification sent at: $(date)"
-    # jq escapes the values: the file name is chosen by whoever sent the file.
+    # The sender chooses the file name, so jq escapes the values.
     payload="$(
       jq --null-input --compact-output \
         --arg virus "$CLAM_VIRUSEVENT_VIRUSNAME" \

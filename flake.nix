@@ -17,7 +17,7 @@
   outputs =
     { nixpkgs, ... }@inputs:
     let
-      # Helper function to create a system configuration
+      # Helper function to create a system configuration.
       mkSystem =
         {
           hostname,
@@ -29,10 +29,10 @@
             inherit hostname username inputs;
           };
           modules = [
-            # Host-specific configuration
+            # Host-specific configuration.
             ./hosts/${hostname}/configuration.nix
 
-            # Common modules shared across all systems
+            # Common modules shared across all systems.
             ./modules/fonts.nix
             ./modules/login.nix
             ./modules/nix.nix
@@ -42,14 +42,14 @@
             ./modules/theme.nix
             ./modules/users.nix
           ]
-          ++ extraModules; # Host-specific modules
+          ++ extraModules; # Host-specific modules.
         };
     in
     {
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
 
       nixosConfigurations = {
-        # Desktop configuration
+        # Desktop configuration.
         desktop = mkSystem {
           hostname = "desktop";
           username = "lucas";
@@ -62,7 +62,7 @@
           ];
         };
 
-        # Work laptop configuration
+        # Work laptop configuration.
         tuxedo = mkSystem {
           hostname = "tuxedo";
           username = "lucas";
