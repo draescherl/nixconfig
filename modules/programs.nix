@@ -4,13 +4,6 @@
   ...
 }:
 {
-  nix.settings = {
-    extra-substituters = [ "https://noctalia.cachix.org" ];
-    extra-trusted-public-keys = [
-      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-    ];
-  };
-
   imports = [ inputs.luciole.nixosModules.default ];
 
   programs.nh.enable = true;
@@ -23,6 +16,12 @@
   # File explorer.
   services.gvfs.enable = true; # Enable trash and network folders.
   programs.luciole.enable = true;
+  nix.settings = {
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
+  };
 
   # Noctalia.
   hardware.i2c.enable = true;
