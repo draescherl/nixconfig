@@ -41,7 +41,6 @@
             ./modules/system.nix
             ./modules/theme.nix
             ./modules/users.nix
-            ./modules/virtualisation.nix
           ]
           ++ extraModules; # Host-specific modules
         };
@@ -59,6 +58,7 @@
             ./modules/gaming.nix
             ./modules/keyd.nix
             ./modules/nvidia.nix
+            ./modules/virtualisation/docker-rootless.nix
           ];
         };
 
@@ -71,6 +71,8 @@
             ./modules/desktops/sway.nix
             ./modules/keyd.nix
             ./modules/sops.nix
+            ./modules/virtualisation/docker-rootful.nix
+            ./modules/virtualisation/systemd-nspawn.nix
             ./modules/work
           ];
         };
