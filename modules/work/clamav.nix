@@ -6,7 +6,6 @@
 }:
 let
   notifyUrl = "clamav/notify_url";
-  notifyPath = "/usr/sbin/clamav-notify-cc.sh";
   quarantineDir = "/var/lib/clamav/quarantine";
 
   # clamd runs VirusEvent with an empty environment, so the script sets its own PATH.
@@ -49,11 +48,10 @@ in
   services.clamav.daemon.settings = {
     OnAccessExcludeUname = "clamav";
     OnAccessIncludePath = "/home/${username}/Downloads";
-    VirusEvent = notifyPath;
+    VirusEvent = "${notifyScript}";
   };
   sops.secrets.${notifyUrl}.owner = "clamav";
   systemd.tmpfiles.rules = [
-    "L+ ${notifyPath} - - - - ${notifyScript}"
     "d ${quarantineDir} 0755 root root -"
   ];
   services.clamav.updater.enable = true;
