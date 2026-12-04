@@ -1,14 +1,28 @@
 {
   pkgs,
+  inputs,
   ...
 }:
 {
+  nix.settings = {
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
+  };
+
+  imports = [ inputs.luciole.nixosModules.default ];
+
   programs.nh.enable = true;
   programs.nh.clean = {
     enable = true;
     extraArgs = "--keep 5 --keep-since 7d";
   };
   programs.fish.enable = true;
+
+  # For trash and network folders in file explorers.
+  services.gvfs.enable = true;
+  programs.luciole.enable = true;
 
   hardware.i2c.enable = true;
 
