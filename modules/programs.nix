@@ -20,16 +20,40 @@
   };
   programs.fish.enable = true;
 
-  # For trash and network folders in file explorers.
-  services.gvfs.enable = true;
+  # File explorer.
+  services.gvfs.enable = true; # Enable trash and network folders.
   programs.luciole.enable = true;
 
+  # Noctalia.
   hardware.i2c.enable = true;
+  programs.noctalia = {
+    enable = true;
+    recommendedServices.enable = true;
+  };
 
   environment.systemPackages = with pkgs; [
+    # Required for noctalia shell.
+    adwaita-icon-theme
+    wl-clip-persist
+
+    # Graphical apps.
     alacritty
-    bat
     bruno
+    gnome-text-editor
+    loupe
+    papers
+    proton-pass
+    proton-vpn
+    protonmail-desktop
+    signal-desktop
+    ungoogled-chromium
+    vesktop
+    vlc
+    zed-editor-fhs
+    zen-browser
+
+    # CLI apps.
+    bat
     claude-code
     ddcutil
     delta
@@ -50,33 +74,26 @@
     nix-direnv
     nushell
     postgresql
-    proton-pass
     proton-pass-cli
-    proton-vpn
     proton-vpn-cli
-    protonmail-desktop
     pspg
     ripgrep
     rustic
     sd
-    signal-desktop
     sops
     starship
     stow
     tokei
     tree-sitter
-    ungoogled-chromium
-    vesktop
+    wev
     wget
     wireguard-tools
-    zed-editor-fhs
-    zen-browser
+    wl-clipboard
     zoxide
 
-    # LSPs
+    # LSPs.
     bash-language-server
     lua-language-server
-    metals
     nixd
     postgres-language-server
     pyright
@@ -84,7 +101,7 @@
     ruby-lsp
     rust-analyzer
 
-    # Formatters
+    # Formatters.
     isort
     nixfmt
     rustfmt
