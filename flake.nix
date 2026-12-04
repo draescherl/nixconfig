@@ -67,6 +67,7 @@
           hostname = "tuxedo";
           username = "lucas";
           extraModules = [
+            ./modules/clock-synced.nix
             ./modules/desktops/niri.nix
             ./modules/desktops/sway.nix
             ./modules/keyd.nix
