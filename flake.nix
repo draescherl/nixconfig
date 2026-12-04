@@ -7,10 +7,6 @@
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixvirt = {
-      url = "github:AshleyYakeley/NixVirt";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -77,7 +73,6 @@
             ./modules/desktops/sway.nix
             ./modules/keyd.nix
             ./modules/power.nix
-            ./modules/sandbox/host.nix
             ./modules/work
           ];
         };
