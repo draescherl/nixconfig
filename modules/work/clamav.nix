@@ -48,17 +48,8 @@ in
   ];
   services.clamav.updater.enable = true;
   systemd.services.clamav-freshclam.wants = [ "network-online.target" ];
-  systemd.services.clamav-daemon = {
-    serviceConfig = pkgs.lib.mkForce {
-      ExecStart = "${pkgs.clamav}/bin/clamd";
-      ExecReload = "${pkgs.coreutils}/bin/kill -USR2 $MAINPID";
-      User = "clamav";
-      Group = "clamav";
-      StateDirectory = "clamav";
-      RuntimeDirectory = "clamav";
-      PrivateNetwork = "no";
-    };
-  };
+  # The VirusEvent script runs inside clamd's sandbox and needs the network.
+  systemd.services.clamav-daemon.serviceConfig.PrivateNetwork = pkgs.lib.mkForce "no";
   systemd.services.clamav-clamonacc = {
     enable = true;
     unitConfig = {
