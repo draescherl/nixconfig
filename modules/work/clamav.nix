@@ -42,8 +42,6 @@ let
   '';
 in
 {
-  imports = [ ../sops.nix ];
-
   services.clamav.daemon.enable = true;
   services.clamav.daemon.settings = {
     OnAccessExcludeUname = "clamav";

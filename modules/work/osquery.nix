@@ -5,8 +5,6 @@ let
   fleetEnrollSecret = "osquery/enroll_secret";
 in
 {
-  imports = [ ../sops.nix ];
-
   sops.secrets.${fleetHostname} = { };
   sops.secrets.${fleetCert} = { };
   sops.secrets.${fleetEnrollSecret} = { };

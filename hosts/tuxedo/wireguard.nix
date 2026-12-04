@@ -13,8 +13,6 @@ let
   resolvectl = "${config.systemd.package}/bin/resolvectl";
 in
 {
-  imports = [ ../../modules/sops.nix ];
-
   sops.secrets.${key} = { };
   sops.secrets.${endpoint} = { };
 

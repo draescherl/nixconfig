@@ -70,6 +70,7 @@
             ./modules/desktops/niri.nix
             ./modules/desktops/sway.nix
             ./modules/keyd.nix
+            ./modules/sops.nix
             ./modules/work
           ];
         };
