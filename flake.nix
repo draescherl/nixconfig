@@ -35,7 +35,7 @@
             # Common modules shared across all systems
             ./modules/fonts.nix
             ./modules/login.nix
-            ./modules/overlays.nix
+            ./modules/nix.nix
             ./modules/programs.nix
             ./modules/security.nix
             ./modules/system.nix

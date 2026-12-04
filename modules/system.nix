@@ -1,23 +1,9 @@
 {
   config,
   hostname,
-  username,
   ...
 }:
 {
-  nix.settings = {
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-
-    auto-optimise-store = true;
-
-    trusted-users = [ username ];
-  };
-
-  nixpkgs.config.allowUnfree = true;
-
   # audio
   security.rtkit.enable = true;
   services.pipewire.alsa.support32Bit = true;
