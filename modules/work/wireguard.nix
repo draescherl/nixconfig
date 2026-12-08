@@ -9,12 +9,7 @@ let
   endpoint = "wireguard/work/endpoint";
   iface = "work";
 
-  dbs2Key = "wireguard/dbs2/private_key";
-  dbs2Endpoint = "wireguard/dbs2/endpoint";
-  dbs2Iface = "dbs2";
-
   ip = "${pkgs.iproute2}/bin/ip";
-  resolvectl = "${config.systemd.package}/bin/resolvectl";
 in
 {
   sops.secrets.${key} = { };
@@ -58,32 +53,5 @@ in
       Restart = "on-failure";
       RestartSec = 30;
     };
-  };
-
-  sops.secrets.${dbs2Key} = { };
-  sops.secrets.${dbs2Endpoint} = { };
-
-  # Needed for the per-tunnel DNS settings.
-  services.resolved.enable = true;
-
-  sops.templates."${dbs2Iface}.conf".content = ''
-    [Interface]
-    PrivateKey = ${config.sops.placeholder.${dbs2Key}}
-    Address = 192.168.10.19/32
-    PostUp = ${resolvectl} dns %i 10.3.0.1
-    PostUp = ${resolvectl} domain %i ~dbs.preprod
-    PreDown = ${resolvectl} revert %i
-
-    [Peer]
-    PublicKey = 6XBTqvLFxOIB99AbrIjdCHXvaKzOsgKRBi0eauvK0Rk=
-    AllowedIPs = 10.3.0.0/16,10.4.0.0/16,192.168.10.0/24,10.2.1.1/32
-    Endpoint = ${config.sops.placeholder.${dbs2Endpoint}}
-    PersistentKeepalive = 25
-  '';
-
-  networking.wg-quick.interfaces.${dbs2Iface} = {
-    configFile = config.sops.templates."${dbs2Iface}.conf".path;
-    # Started by hand: it cannot be up at the same time as the dbs1 access.
-    autostart = false;
   };
 }
