@@ -1,26 +1,25 @@
 {
-  config,
-  pkgs,
+  username,
   ...
 }:
 {
   # Enable and unlock the gnome-keyring login keyring at greetd login.
   security.pam.services.greetd.enableGnomeKeyring = true;
 
-  services.greetd = {
+  services.displayManager.noctalia-greeter = {
     enable = true;
-    useTextGreeter = true;
+    passwordlessSyncUsers = [ username ];
     settings = {
-      default_session =
-        let
-          sessions_dir = "${config.services.displayManager.sessionData.desktops}/share";
-          xsessions = "${sessions_dir}/xsessions";
-          wayland_sessions = "${sessions_dir}/wayland-sessions";
-          sessions = "${xsessions}:${wayland_sessions}";
-        in
-        {
-          command = "${pkgs.tuigreet}/bin/tuigreet --sessions ${sessions} --remember --remember-user-session";
-        };
+      appearance.hide_logo = true;
+      cursor.size = 24;
+      keyboard.layout = "fr";
+      output = {
+        name = "Micro-Star Int'l Co., Ltd. MPG 341QR X36 0x01010101";
+        width = 3440;
+        height = 1440;
+        refresh_rate = 360;
+      };
+      user.default = username;
     };
   };
 }
