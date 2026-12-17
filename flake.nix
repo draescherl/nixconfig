@@ -55,6 +55,7 @@
           username = "lucas";
           extraModules = [
             ./modules/desktops/sway.nix
+            ./modules/desktops/umbriel.nix
             ./modules/gaming.nix
             ./modules/keyd.nix
             ./modules/nvidia.nix
