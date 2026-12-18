@@ -1,6 +1,7 @@
 {
   pkgs,
   inputs,
+  username,
   ...
 }:
 {
@@ -12,6 +13,21 @@
     extraArgs = "--keep 5 --keep-since 7d";
   };
   programs.fish.enable = true;
+
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+    settings = {
+      global = {
+        warn_timeout = 0;
+        hide_env_diff = true;
+      };
+
+      whitelist = {
+        prefix = [ "/home/${username}/Documents" ];
+      };
+    };
+  };
 
   # File explorer.
   services.gvfs.enable = true; # Enable trash and network folders.
@@ -57,7 +73,6 @@
     ddcutil
     delta
     dig
-    direnv
     eza
     fd
     fzf
@@ -70,7 +85,6 @@
     jq
     mistral-vibe
     neovim
-    nix-direnv
     nushell
     postgresql
     proton-pass-cli
