@@ -2,7 +2,9 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./wireguard.nix
+    ./wireguard-dbs2.nix
+    ./wireguard-home.nix
+    ./wireguard-work.nix
   ];
 
   # Fix for read-only filesystem on resume after lock/suspend.
@@ -12,6 +14,9 @@
   '';
 
   hardware.tuxedo-drivers.enable = true;
+
+  # The WireGuard tunnels set their DNS through it.
+  services.resolved.enable = true;
 
   # This value determines the NixOS release from which the default settings for
   # stateful data, like file locations and database versions on your system were

@@ -7,6 +7,5 @@
     ./dbs.nix
     ./osquery.nix
     ./packages.nix
-    ./wireguard.nix
   ];
 }
